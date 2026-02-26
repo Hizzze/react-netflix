@@ -1,8 +1,40 @@
 @import 'tailwindcss';
-/* 1. Use a more-intuitive box-sizing model */
-*, *::before, *::after {
-  box-sizing: border-box;
+
+@custom-variant dark (.dark &);
+
+
+
+:root {
+  /* Светлая тема (по умолчанию) */
+  --bg-primary: 255 255 255;
+  --text-primary: 0 0 0;
+  --bg-card: 255 255 255;
+  --text-card: 0 0 0;
+  --bg-input: 255 255 255;
+  --border-input: 209 213 219;
+  --bg-button: 220 38 38;
+  --hover-button: 185 28 28;
 }
+
+.dark {
+  /* Темная тема */
+  --bg-primary: 0 0 0;
+  --text-primary: 255 255 255;
+  --bg-card: 17 24 39;
+  --text-card: 255 255 255;
+  --bg-input: 31 41 55;
+  --border-input: 75 85 99;
+  --bg-button: 185 28 28;
+  --hover-button: 220 38 38;
+}
+
+/* Базовые классы для всего приложения */
+body {
+  background-color: rgb(var(--bg-primary));
+  color: rgb(var(--text-primary));
+  transition: background-color 0.3s, color 0.3s;
+}
+
 
 /* 2. Remove default margin */
 *:not(dialog) {
@@ -14,14 +46,6 @@
   html {
     interpolate-size: allow-keywords;
   }
-}
-
-body {
-  /* 4. Add accessible line-height */
-  line-height: 1.5;
-  /* 5. Improve text rendering */
-  background-color: black;
-  -webkit-font-smoothing: antialiased;
 }
 
 /* 6. Improve media defaults */
